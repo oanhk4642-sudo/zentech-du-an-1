@@ -56,7 +56,8 @@ Học sinh, sinh viên là nhóm lớn nhất (40.3%), tiếp theo là nhân vi�
 
 ![Mục đích sử dụng gear](tuần 1 - dự án 1/bieu_do_khao_sat/purpose.png)
 
-| Lựa chọn | Số phản hồi | Tỷ lệ |
+| Lựa chọn | Số phản hồi |
+Tỷ lệ |
 |---|---|---|
 | Chơi game | 58 | 41.7% |
 | Làm việc, học tập | 29 | 20.9% |
