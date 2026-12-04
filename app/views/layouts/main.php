@@ -337,18 +337,15 @@
      SPOTLIGHT SEARCH MODAL
      ================================================================ -->
 <div id="spotlight-overlay"
-     class="fixed inset-0 z-[200] flex items-start justify-center pt-[12vh] px-4
-            bg-black/60 hidden"
+     class="spotlight-overlay fixed inset-0 z-[200] flex items-start justify-center pt-[12vh] px-4 hidden"
      onclick="closeSpotlightOnBackdrop(event)"
      role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
 
-    <div class="w-full max-w-2xl bg-zinc-900/95 backdrop-blur-2xl
-                border border-zinc-700/50 rounded-2xl shadow-2xl shadow-black/60
-                overflow-hidden animate-slide-down">
+    <div class="spotlight-panel w-full max-w-2xl overflow-hidden">
 
         <!-- Search input -->
-        <div class="flex items-center gap-3 px-5 py-4 border-b border-zinc-800">
-            <svg class="w-5 h-5 text-zinc-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="spotlight-input-row flex items-center gap-3 px-5 py-4">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z"/>
             </svg>
@@ -356,7 +353,7 @@
                    type="text"
                    placeholder="Tìm sản phẩm, thương hiệu..."
                    autocomplete="off"
-                   class="flex-1 bg-transparent text-white text-base placeholder-zinc-500 outline-none"
+                   class="spotlight-input flex-1 bg-transparent text-base outline-none"
                    oninput="handleSpotlightInput(this.value)">
             <button onclick="closeSpotlight()"
                     class="text-zinc-500 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/5"
@@ -368,7 +365,7 @@
         </div>
 
         <!-- Khu vực kết quả tìm kiếm -->
-        <div id="spotlight-results" class="max-h-80 overflow-y-auto">
+        <div id="spotlight-results" class="spotlight-results max-h-[26rem] overflow-y-auto" aria-live="polite">
             <!-- Trạng thái mặc định: gợi ý tìm kiếm -->
             <div id="spotlight-default" class="px-5 py-5">
                 <p class="text-xs font-medium text-zinc-400 mb-3">Gợi ý tìm kiếm</p>
@@ -407,6 +404,7 @@
 // Spotlight Search
 // ----------------------------------------------------------------
 let spotlightTimer = null;
+let spotlightRequest = null;
 
 /** Mở modal spotlight */
 function openSpotlight() {
@@ -420,6 +418,11 @@ function closeSpotlight() {
     document.getElementById('spotlight-overlay').classList.add('hidden');
     document.body.style.overflow = '';
     document.getElementById('spotlight-input').value = '';
+    clearTimeout(spotlightTimer);
+    if (spotlightRequest) {
+        spotlightRequest.abort();
+        spotlightRequest = null;
+    }
     resetSpotlightResults();
 }
 
@@ -463,9 +466,12 @@ function highlightKeyword(text, query) {
 }
 
 function fetchSpotlightResults(query) {
-    fetch('/search?q=' + encodeURIComponent(query) + '&format=json')
+    if (spotlightRequest) spotlightRequest.abort();
+    spotlightRequest = new AbortController();
+    fetch('/search?q=' + encodeURIComponent(query) + '&format=json', { signal: spotlightRequest.signal })
         .then(r => r.json())
         .then(data => {
+            spotlightRequest = null;
             // Bỏ phản hồi cũ nếu người dùng đã gõ tiếp
             if (document.getElementById('spotlight-input').value.trim() !== query) return;
             document.getElementById('spotlight-loading').classList.add('hidden');
@@ -482,7 +488,7 @@ function fetchSpotlightResults(query) {
                 <li role="option">
                     <a href="/san-pham/${encodeURIComponent(item.slug)}"
                        onclick="closeSpotlight()"
-                       class="spotlight-item flex items-center gap-4 px-5 py-3 hover:bg-zinc-900 transition-colors duration-150 cursor-pointer">
+                       class="spotlight-item flex items-center gap-4 px-5 py-3 cursor-pointer">
                         <img src="${escapeHtml(item.thumbnail || item.thumbnail_url || '')}" alt=""
                              class="w-10 h-10 rounded-lg object-contain bg-zinc-900 shrink-0">
                         <div class="flex-1 min-w-0">
@@ -496,13 +502,15 @@ function fetchSpotlightResults(query) {
                 </li>
             `).join('') + `
                 <li role="option">
-                    <a href="/san-pham?q=${encodeURIComponent(query)}" class="spotlight-item block px-5 py-3 text-sm font-medium text-accent-400 hover:bg-zinc-900">
+                    <a href="/san-pham?q=${encodeURIComponent(query)}" class="spotlight-item spotlight-view-all block px-5 py-3 text-sm font-medium">
                         Xem tất cả kết quả cho “${escapeHtml(query)}” &rsaquo;
                     </a>
                 </li>`;
             list.classList.remove('hidden');
         })
-        .catch(() => {
+        .catch((error) => {
+            if (error.name === 'AbortError') return;
+            spotlightRequest = null;
             document.getElementById('spotlight-loading').classList.add('hidden');
             const empty = document.getElementById('spotlight-empty');
             empty.textContent = 'Không tìm kiếm được lúc này, vui lòng thử lại.';

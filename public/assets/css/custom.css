@@ -113,6 +113,156 @@ input[type="range"]::-moz-range-track { height: 4px; background: #d2d2d7; border
 @keyframes slideDown { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
 .stars { display: inline-flex; gap: 1px; color: #e8a100; font-size: .75rem; }
 
+/* Spotlight: tìm kiếm nhanh dạng command palette */
+.spotlight-overlay {
+    background: rgba(29, 29, 31, .38);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+.spotlight-panel {
+    background: rgba(255, 255, 255, .97);
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 22px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+    animation: slideDown .24s var(--ease);
+}
+.spotlight-input-row {
+    border-bottom: 1px solid var(--line);
+}
+.spotlight-input-row svg { color: var(--muted); }
+.spotlight-input {
+    color: var(--ink);
+}
+.spotlight-input::placeholder { color: #8e8e93; }
+.spotlight-results { min-height: 56px; }
+#spotlight-default p { color: var(--muted); }
+#spotlight-default a {
+    background: var(--surface);
+    color: #3a3a3c;
+    border: 1px solid transparent;
+}
+#spotlight-default a:hover {
+    background: #eaf1ff;
+    color: var(--accent);
+    border-color: #d5e3ff;
+}
+.spotlight-item {
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+    transition: background .16s ease, border-color .16s ease, transform .16s var(--ease);
+}
+.spotlight-item:hover,
+.spotlight-item.bg-zinc-900 {
+    background: var(--surface) !important;
+    border-color: #ededf0;
+}
+.spotlight-item img {
+    background: var(--surface);
+    border-radius: 12px;
+}
+.spotlight-item p.text-white { color: var(--ink) !important; }
+.spotlight-item p.text-zinc-500 { color: var(--muted) !important; }
+.spotlight-item .text-accent-400 { color: var(--accent) !important; }
+.spotlight-view-all {
+    color: var(--accent) !important;
+    text-align: center;
+}
+#spotlight-empty { color: var(--muted); }
+
+/* Danh sách sản phẩm */
+.product-list-heading {
+    padding: 1.1rem 0 0.4rem;
+}
+.product-toolbar {
+    border-bottom: 1px solid var(--line);
+}
+.filter-open-button {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+}
+.filter-open-button:hover {
+    border-color: #b7b7bc;
+    background: var(--surface);
+}
+.filter-open-button > span {
+    background: var(--accent) !important;
+    color: #fff !important;
+}
+.product-toolbar a.bg-accent-50 {
+    background: #edf4ff;
+    color: var(--accent);
+}
+.product-toolbar select {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+.filter-dialog {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 24px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .22);
+}
+.filter-dialog::backdrop {
+    background: rgba(29, 29, 31, .38);
+    backdrop-filter: blur(10px);
+}
+.filter-dialog-header,
+.filter-dialog-footer {
+    border-color: var(--line);
+}
+.filter-dialog-header { background: #fff; }
+.filter-dialog-footer { background: #fff; }
+.filter-dialog-body fieldset legend { color: var(--ink); }
+.filter-dialog-body fieldset p { color: var(--muted); }
+.filter-dialog-body input[type="number"] {
+    background: var(--surface);
+    color: var(--ink);
+}
+.filter-dialog label span.peer-checked\:bg-accent-500 {
+    background: #edf4ff;
+}
+.product-card-grid { min-height: 240px; }
+.product-card {
+    min-width: 0;
+    padding: 12px 12px 14px;
+    margin: -12px -12px -14px;
+    border: 1px solid transparent;
+    border-radius: 22px;
+    transition: transform .35s var(--ease), border-color .25s ease, box-shadow .35s var(--ease), background .25s ease;
+}
+.product-card:hover {
+    transform: translateY(-4px);
+    background: #fff;
+    border-color: #ededf0;
+    box-shadow: 0 18px 42px rgba(29, 29, 31, .08);
+}
+.product-card .stage {
+    background: linear-gradient(145deg, #f7f7f9, #f1f1f4);
+    border: 1px solid rgba(0, 0, 0, .025);
+}
+.product-card h3 a { color: var(--ink); }
+.product-card [data-wish],
+.product-card [data-compare],
+.product-card [data-quick-add] {
+    box-shadow: 0 4px 18px rgba(29, 29, 31, .10);
+}
+
+@media (max-width: 640px) {
+    .spotlight-overlay { padding: 12vh 12px 0; }
+    .spotlight-panel { border-radius: 18px; }
+    .spotlight-results { max-height: calc(100vh - 220px); }
+    .filter-dialog { border-radius: 20px; }
+    .filter-dialog-header,
+    .filter-dialog-footer { position: sticky; z-index: 5; }
+    .filter-dialog-header { top: 0; }
+    .filter-dialog-footer { bottom: 0; }
+    .product-card { padding: 7px 7px 10px; margin: -7px -7px -10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
