@@ -13,7 +13,7 @@ $rating = $product['avg_rating'] ?? 5.0;
 $thumbnail = !empty($product['thumbnail']) ? $product['thumbnail'] : (!empty($product['thumbnail_url']) ? $product['thumbnail_url'] : '');
 ?>
 
-<article class="group relative flex flex-col">
+<article class="product-card group relative flex flex-col">
     <div class="relative">
     <a href="/san-pham/<?= e($product['slug'] ?? '') ?>" class="stage relative block aspect-square" tabindex="-1" aria-hidden="true">
         <img src="<?= e($thumbnail) ?>" alt="" loading="lazy"

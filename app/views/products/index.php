@@ -40,22 +40,22 @@ $pricePresets = [['Dưới 500K', 0, 500000], ['500K - 1 triệu', 500000, 10000
 $pill = 'inline-flex items-center px-4 py-2 rounded-full text-sm font-medium border border-zinc-700 bg-zinc-950 text-zinc-300 cursor-pointer transition-colors hover:border-zinc-500 peer-checked:bg-accent-500 peer-checked:border-accent-500 peer-checked:text-on peer-focus-visible:ring-2 peer-focus-visible:ring-accent-400';
 ?>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="product-list-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <nav class="flex items-center gap-2 text-xs text-zinc-400 mb-6" aria-label="Breadcrumb">
         <a href="/" class="hover:text-accent-400">Trang chủ</a>
         <span aria-hidden="true">/</span>
         <span class="text-zinc-200">Sản phẩm Gaming Gear</span>
     </nav>
 
-    <div class="flex flex-col gap-1">
+    <div class="product-list-heading flex flex-col gap-1">
         <h1 class="t-section text-zinc-100">Gaming gear &amp; phụ kiện.</h1>
         <p class="text-sm text-zinc-400"><?= (int) ($totalItems ?? 0) ?> sản phẩm phù hợp</p>
     </div>
 
     <!-- Thanh công cụ: nút Bộ lọc (mở pop-up), chip đang áp dụng, sắp xếp -->
-    <div class="mt-6 flex flex-wrap items-center gap-2 pb-6 border-b border-zinc-800">
+    <div class="product-toolbar mt-6 flex flex-wrap items-center gap-2 pb-6">
         <button type="button" id="open-filter" aria-haspopup="dialog"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-700 text-sm font-semibold text-zinc-100 hover:border-zinc-500 transition-colors">
+                class="filter-open-button inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-colors">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
             Bộ lọc
             <?php if ($active): ?><span class="min-w-5 h-5 px-1 rounded-full bg-accent-500 text-on text-xs flex items-center justify-center"><?= count($active) ?></span><?php endif; ?>
@@ -86,18 +86,18 @@ $pill = 'inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bor
 
     <!-- POP-UP BỘ LỌC (thẻ dialog gốc: có Esc, khóa cuộn, trả focus) -->
     <dialog id="filter-dialog" aria-labelledby="filter-title"
-            class="w-[min(40rem,calc(100vw-1.5rem))] max-h-[calc(100vh-2rem)] p-0 rounded-3xl bg-zinc-950 text-zinc-100 shadow-2xl backdrop:bg-black/40 open:flex open:flex-col m-auto">
+            class="filter-dialog w-[min(40rem,calc(100vw-1.5rem))] max-h-[calc(100vh-2rem)] p-0 open:flex open:flex-col m-auto">
         <form id="filter-form" method="GET" action="/san-pham" class="flex min-h-0 flex-1 flex-col">
             <input type="hidden" name="sort" value="<?= e($filters['sort'] ?? 'newest') ?>">
 
-            <div class="flex items-center justify-between px-6 py-5 border-b border-zinc-800">
+            <div class="filter-dialog-header flex items-center justify-between px-6 py-5">
                 <h2 id="filter-title" class="text-xl font-bold">Bộ lọc</h2>
                 <button type="button" data-close class="p-2 -mr-2 rounded-full text-zinc-400 hover:bg-zinc-900" aria-label="Đóng bộ lọc">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
                 </button>
             </div>
 
-            <div class="flex-1 overflow-y-auto px-6 py-5 space-y-7">
+            <div class="filter-dialog-body flex-1 overflow-y-auto px-6 py-5 space-y-7">
                 <fieldset>
                     <legend class="text-sm font-semibold mb-1">Loại sản phẩm</legend>
                     <p class="text-xs text-zinc-400 mb-3">Chọn một hoặc nhiều loại. Không chọn nghĩa là tất cả.</p>
@@ -136,7 +136,7 @@ $pill = 'inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bor
                 </fieldset>
             </div>
 
-            <div class="flex items-center gap-3 px-6 py-4 border-t border-zinc-800 bg-zinc-950">
+            <div class="filter-dialog-footer flex items-center gap-3 px-6 py-4">
                 <a href="/san-pham" class="btn-ghost">Xóa lọc</a>
                 <button type="submit" class="btn-primary ml-auto">Xem kết quả</button>
             </div>
@@ -146,7 +146,7 @@ $pill = 'inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bor
     <div class="pt-8">
         <main>
             <?php if (!empty($products)): ?>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6">
+                <div class="product-card-grid grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6">
                     <?php 
                     foreach ($products as $product) {
                         include VIEW_PATH . '/partials/product-card.php';
